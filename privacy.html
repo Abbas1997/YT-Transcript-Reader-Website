@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Transcript Reader</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="icon48.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f0e8;
+      --paper:     #fdfaf4;
+      --ink:       #2c2416;
+      --ink-light: #6b5e4a;
+      --accent:    #b85c38;
+      --rule:      #e0d8c8;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 60px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-logo svg { color: var(--accent); }
+
+    .nav-back {
+      font-size: .8rem;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color .15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-back:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .policy-hero {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: 64px 24px 52px;
+      text-align: center;
+    }
+
+    .policy-hero .eyebrow {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .policy-hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: .8rem;
+    }
+
+    .policy-hero p {
+      font-size: .9rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ── BODY ── */
+    .policy-body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 72px 24px 100px;
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+
+    .summary-card h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .summary-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .84rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .summary-item::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 500;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Sections */
+    .policy-section {
+      margin-bottom: 48px;
+    }
+
+    .policy-section h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .policy-section p {
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.85;
+      margin-bottom: .9rem;
+      display: none;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Effective date */
+    .effective-date {
+      font-size: .72rem;
+      color: var(--ink-light);
+      opacity: .6;
+      margin-bottom: 48px;
+      font-weight: 300;
+      letter-spacing: .03em;
+    }
+
+    /* Contact */
+    .contact-block {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 24px 28px;
+      margin-top: 56px;
+    }
+
+    .contact-block h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: .6rem;
+      border: none;
+      padding: 0;
+    }
+
+    .contact-block p {
+      font-size: .84rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .contact-block a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-block a:hover { text-decoration: underline; }
+
+    /* Ornament */
+    .ornament {
+      text-align: center;
+      color: var(--rule);
+      font-size: 1rem;
+      letter-spacing: .4em;
+      margin: 48px 0;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: var(--paper);
+      border-top: 1px solid var(--rule);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .75rem;
+      color: var(--ink-light);
+      font-weight: 300;
+    }
+
+    footer a { color: var(--ink-light); text-decoration: none; transition: color .15s; }
+    footer a:hover { color: var(--accent); }
+
+    footer .footer-links { display: flex; gap: 24px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="4" y="4" width="16" height="3" rx="1.5"/>
+        <rect x="4" y="10" width="16" height="3" rx="1.5"/>
+        <rect x="4" y="16" width="10" height="3" rx="1.5"/>
+      </svg>
+      Transcript Reader
+    </a>
+    <a href="index.html" class="nav-back">← Back to home</a>
+  </nav>
+
+  <div class="policy-hero">
+    <p class="eyebrow">YT Transcript Reader</p>
+    <h1>Privacy Policy</h1>
+    <p>We built this extension on a simple principle: your data is yours, and it never leaves your device.</p>
+  </div>
+
+  <div class="policy-body">
+
+    <!-- <p class="effective-date">Effective date: January 1, 2025 &nbsp;·&nbsp; Last updated: January 1, 2025</p> -->
+
+    <div class="summary-card">
+      <h2 style="display: none">The short version</h2>
+      <div class="summary-items">
+        <div class="summary-item">We collect no personal data whatsoever.</div>
+        <div class="summary-item">No data is ever transmitted to any server — ours or anyone else's.</div>
+        <div class="summary-item">Everything you save (transcripts, notes, preferences) is stored locally in your browser.</div>
+        <div class="summary-item">No analytics, no tracking, no advertising.</div>
+        <div class="summary-item">No account or sign-up is required.</div>
+      </div>
+    </div>
+
+    <!-- <div class="policy-section">
+      <h2>1. Introduction</h2>
+      <p>This Privacy Policy describes how Transcript Reader ("the Extension", "we", "our") handles information in connection with your use of the Chrome extension. We are committed to protecting your privacy. This policy is plain and direct: we do not collect, store, transmit, or process any personal information about you.</p>
+      <p>By installing and using the Extension, you acknowledge that you have read and understood this Privacy Policy.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>2. Information we collect</h2>
+      <p><strong>We collect no information.</strong> The Extension does not collect, transmit, or share any personal data, usage data, analytics, or any other form of information about you or your activity.</p>
+      <p>Specifically, we do not collect: your name, email address, or any other identifying information; browsing history or the URLs you visit; the content of the transcripts you save; the notes you write; your search queries within the Extension; device identifiers, IP addresses, or location data; or crash reports or diagnostic information.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>3. Local storage</h2>
+      <p>The Extension uses your browser's built-in <strong>chrome.storage.local</strong> API to save transcripts, notes, and preferences. This storage is:</p>
+      <p><strong>Local only.</strong> Data is stored exclusively on your device within your browser profile. It never leaves your device and is never sent to any server.</p>
+      <p><strong>Under your control.</strong> You can delete any or all saved data at any time using the Delete button within the Extension, or by clearing the Extension's storage through Chrome's extension management settings.</p>
+      <p><strong>Not accessible to us.</strong> We have no technical means to access, view, or retrieve anything stored in your local browser storage.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>4. Third-party services</h2>
+      <p>The Extension fetches transcript data from YouTube's publicly accessible transcript API on your behalf when you click the save button. This request originates from your browser, in the same way a normal page visit would. We do not proxy, log, or intercept this request in any way.</p>
+      <p>The Extension may load fonts from Google Fonts when you select an Arabic typeface. This is a standard browser request to Google's CDN. We do not control or have access to any data Google may collect from that request. You can review Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent);">policies.google.com/privacy</a>.</p>
+      <p>Beyond the above, the Extension makes no network requests and has no connection to any third-party service, analytics platform, or advertisement network.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>5. Permissions</h2>
+      <p>The Extension requests only the permissions necessary for its core functionality. These permissions are used solely to enable features within the Extension and for no other purpose. We do not use any permission to collect or transmit data.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>6. Children's privacy</h2>
+      <p>The Extension does not knowingly collect any information from anyone, including children under the age of 13. Because we collect no data at all, no special provisions for children's data are required or applicable.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2>7. Changes to this policy</h2>
+      <p>If we make material changes to this Privacy Policy, we will update the "Last updated" date at the top of this page. We encourage you to review this policy periodically. Continued use of the Extension after any changes constitutes your acceptance of the updated policy.</p>
+      <p>We will never change this policy in a way that involves collecting personal data without providing clear, prominent notice.</p>
+    </div>
+
+    <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <div class="contact-block">
+      <h2>Questions or concerns?</h2>
+      <p>If you have any questions about this Privacy Policy or about the Extension in general, please reach out. We read every message.<br><br>
+      Email: <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a></p>
+    </div> -->
+
+  </div>
+
+  <footer>
+    <span>© 2026 Transcript Reader</span>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://chromewebstore.google.com/detail/yt-transcript-reader/lfgamcglkmhaebadgobklmmicajhmpdd">Chrome Web Store</a>
+      <a href="mailto:haiderextensions97@gmail.com">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
